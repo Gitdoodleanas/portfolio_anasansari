@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anas Ansari</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --gradient-reverse: linear-gradient(135deg, #2c3e50, #3498db);
+            --text-gradient: linear-gradient(135deg, #3498db, #9b59b6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+            line-height: 1.7;
+        }
+        
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader {
+            width: 70px;
+            height: 70px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: var(--dark-color) !important;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 70%;
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        
+        .navbar-toggler {
+            border: none;
+            padding: 5px 10px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        body.dark-mode {
+            background-color: #121212;
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .navbar {
+            background-color: rgba(30, 30, 30, 0.95);
+        }
+        
+        body.dark-mode .navbar-brand,
+        body.dark-mode .navbar-nav .nav-link {
+            color: #f8f9fa !important;
+        }
+        
+        body.dark-mode .navbar-nav .nav-link:hover,
+        body.dark-mode .navbar-nav .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+        
+        body.dark-mode .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        body.dark-mode .section-title {
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .about,
+        body.dark-mode .skills,
+        body.dark-mode .experience {
+            background-color: #1e1e1e;
+        }
+        
+        body.dark-mode .services,
+        body.dark-mode .portfolio {
+            background-color: #252525;
+        }
+        
+        body.dark-mode .service-card,
+        body.dark-mode .timeline-content {
+            background-color: #333;
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .skill-name {
+            color: #f8f9fa;
+        }
+        
+        body.dark-mode .progress {
+            background-color: #444;
+        }
+        
+        body.dark-mode .contact-form {
+            background-color: rgba(30, 30, 30, 0.7);
+        }
+        
+        body.dark-mode .footer {
+            background-color: #1a1a1a;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            background: var(--text-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+            background: var(--gradient-reverse);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .animated-shape {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            top: 50%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+        
+        .shape-4 {
+            width: 100px;
+            height: 100px;
+            top: 70%;
+            left: 8%;
+            animation-delay: 1.5s;
+        }
+        
+        /* Typing effect */
+        .typing-effect {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .typing-effect::after {
+            content: '|';
+            position: absolute;
+            right: -10px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            color: var(--secondary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .about-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .about-img:hover::before {
+            opacity: 0.2;
+        }
+        
+        .about-content h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .about-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .about-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .about-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-list li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .about-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            height: 100%;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+        
+        .service-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .skill-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .skill-item {
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skill-item .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover .logo {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .skill-item .logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .skill-item:hover .logo i {
+            color: white;
+        }
+        
+        .skill-item .info {
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .portfolio-filter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .portfolio-filter button {
+            background: none;
+            border: none;
+            padding: 8px 20px;
+            margin: 0 5px;
+            font-weight: 500;
+            color: var(--dark-color);
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .portfolio-filter button.active,
+        .portfolio-filter button:hover {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 20px;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-info {
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .portfolio-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-info p {
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .portfolio-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .portfolio-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .portfolio-stats {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .portfolio-stats i {
+            color: #ffc107;
+        }
+        
+        /* Experience Section */
+        .experience {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .journey-intro {
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .journey-intro h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .journey-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+        
+        .journey-item {
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+        
+        .journey-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        
+        .journey-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .journey-content {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .journey-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .journey-item:nth-child(odd) .journey-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: #f8f9fa;
+            transform: rotate(45deg);
+        }
+        
+        .journey-item:nth-child(even) .journey-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: #f8f9fa;
+            transform: rotate(45deg);
+        }
+        
+        .journey-icon {
+            position: absolute;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 2;
+        }
+        
+        .journey-item:nth-child(odd) .journey-icon {
+            right: -20px;
+        }
+        
+        .journey-item:nth-child(even) .journey-icon {
+            left: -20px;
+        }
+        
+        .journey-year {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .journey-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .journey-description {
+            line-height: 1.7;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 0 15px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            color: var(--secondary-color);
+        }
+        
+        .testimonial-info p {
+            margin-bottom: 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        /* Carousel custom controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.8;
+        }
+        
+        .carousel-control-prev {
+            left: -25px;
+        }
+        
+        .carousel-control-next {
+            right: -25px;
+        }
+        
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .carousel-indicators [data-bs-target] {
+            background-color: var(--primary-color);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-control, .form-select {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 5px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-info-icon i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-widget {
+            margin-bottom: 30px;
+        }
+        
+        .footer-widget h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+        
+        .footer-contact i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 10px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .journey-timeline::before {
+                left: 30px;
+            }
+            
+            .journey-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                text-align: left !important;
+            }
+            
+            .journey-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .journey-item:nth-child(odd) .journey-content::after,
+            .journey-item:nth-child(even) .journey-content::after {
+                left: -10px;
+                right: auto;
+            }
+            
+            .journey-item:nth-child(odd) .journey-icon,
+            .journey-item:nth-child(even) .journey-icon {
+                left: 10px;
+                right: auto;
+            }
+            
+            .carousel-control-prev {
+                left: 0;
+            }
+            
+            .carousel-control-next {
+                right: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .about-buttons {
+                justify-content: center;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .skill-items {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code"></i>
+                Anas Ansari
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <!-- <i class="fas fa-moon"></i> -->
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="animated-shape shape-1"></div>
+        <div class="animated-shape shape-2"></div>
+        <div class="animated-shape shape-3"></div>
+        <div class="animated-shape shape-4"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Hi, I'm <br><span class="hero-typing-text"
+                            data-strings="Founder-Bright Preneur, Web Developer, eCommerce Specialist"></span></h1>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary-custom">View My Work <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-outline-custom">Get In Touch <i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <div class="about-img">
+                        <img src="https://thebrightpreneur.com/images/team/ceo.jpg" width="300" alt="About Me" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="about-content">
+                        <h2 class="section-title">About Me</h2>
+                        <h3>eCommerce Specialist & Entrepreneur</h3>
+                        <p>I'm a B.Tech graduate with a passion for eCommerce and digital solutions. After completing my degree, I founded The Bright Preneur, specializing in eCommerce development and digital marketing services.</p>
+                        <p>My journey in the tech industry began during my college years, where I discovered my love for coding and digital marketing. Today, I'm proud to be the founder of a growing agency that helps businesses establish and grow their online presence.</p>
+                        
+                        <ul class="about-list">
+                            <li><i class="fas fa-check-circle"></i> B.Tech in Computer Science</li>
+                            <li><i class="fas fa-check-circle"></i> Founder of The Bright Preneur</li>
+                            <li><i class="fas fa-check-circle"></i> 5+ Years of Experience</li>
+                            <li><i class="fas fa-check-circle"></i> Expert in Shopify & WooCommerce</li>
+                            <li><i class="fas fa-check-circle"></i> Specialized in eCommerce Solutions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">My Services</h2>
+                <p class="lead">Professional digital solutions tailored to your business needs.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-brands fa-shopify"></i>
+                        </div>
+                        <h3>Shopify Website Development</h3>
+                        <p>Creating stunning, high-converting Shopify stores with custom themes, app integrations, and optimized performance. Specializing in migration, setup, and ongoing support for your eCommerce success.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Ecommerce Website Development</h3>
+                        <p>Building powerful eCommerce solutions using various platforms including Shopify, WooCommerce, and custom solutions. Focused on user experience, conversion optimization, and scalable architecture.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-brands fa-wordpress"></i>
+                        </div>
+                        <h3>WordPress Website Development</h3>
+                        <p>Designing and developing responsive WordPress websites with custom themes, plugins, and functionality. From simple blogs to complex business websites with WooCommerce integration.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 pt-5">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Custom Code Website Development</h3>
+                        <p>Developing bespoke websites from scratch using HTML, CSS, JavaScript, and modern frameworks. Creating unique digital experiences tailored to your specific business requirements and goals.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 pt-5">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Digital Marketing</h3>
+                        <p>Comprehensive digital marketing strategies including SEO, social media marketing, content marketing, and PPC campaigns. Driving traffic, increasing engagement, and boosting conversions for your business.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 pt-5">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Social & Web Graphics</h3>
+                        <p>Creating eye-catching graphics for social media, web banners, brand identities, and marketing materials. Designing visual content that enhances your brand presence and engages your target audience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">My Skills</h2>
+                <p class="lead">Technical expertise and proficiency in eCommerce development and digital marketing.</p>
+            </div>
+            
+            <div class="skill-items">
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <div class="info">HTML5</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-css3-alt"></i>
+                    </div>
+                    <div class="info">CSS3</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-bootstrap"></i>
+                    </div>
+                    <div class="info">Bootstrap</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-square-js"></i>
+                    </div>
+                    <div class="info">JavaScript</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="info">Python</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-react"></i>
+                    </div>
+                    <div class="info">ReactJS</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-php"></i>
+                    </div>
+                    <div class="info">PHP</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="info">MySQL</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-wordpress"></i>
+                    </div>
+                    <div class="info">WordPress</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-figma"></i>
+                    </div>
+                    <div class="info">Figma</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div class="info">SEO</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div class="info">Digital Marketing</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-brands fa-shopify"></i>
+                    </div>
+                    <div class="info">Shopify</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+                    <div class="info">Analytics</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div class="info">Link Building</div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="logo">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div class="info">Content Strategy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-filters" id="portfolio">
+        <div class="section-header" style="padding:3rem 1rem 0rem 1rem">
+            <p class="section-subtitle">Showcasing Our Expertise</p>
+            <h2 class="section-title">Our Portfolio</h2>
+            <p class="section-description">Showcasing our successful digital transformations for luxury ecommerce brand</p>
+        </div>
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All Ecommerce Projects</button>
+            <button class="filter-btn" data-filter="jewelry">Jewelry</button>
+            <button class="filter-btn" data-filter="fashion">Clothing</button>
+            <button class="filter-btn" data-filter="photoshoot">Social & Web Graphics</button>
+        </div>
+    </section>
+    <section class="portfolio-section">
+        <div class="portfolio-grid">
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/rklogo.jpg" alt="RK Blouses" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">RK Blouses</h3>
+                    <p class="portfolio-description">Developed a high-traffic fashion website showcasing designer blouses, renowned for its style diversity and social media impact.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 417K</span>
+                    </div>
+                    <a href="https://rkblouses.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="photoshoot">
+                <img src="https://thebrightpreneur.com/images/clients/mjcollectionlogo.jpg" alt="MJ Collection" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">MJ Collection</h3>
+                    <p class="portfolio-description">Built a cultural-inspired website showcasing an exclusive Maharashtrian jewellery collection with an elegant and traditional touch.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 50K</span>
+                    </div>
+                    <a href="https://maharashtrianjewellery.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/mamichilogo.jpg" alt="Mamichi" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Mamichi</h3>
+                    <p class="portfolio-description">Launched a playful and expressive fashion store that resonates with modern women through bright visuals and intuitive UX.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 18K</span>
+                    </div>
+                    <a href="https://mamicha.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/geerlogo.jpg" alt="Geer" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">Geer</h3>
+                    <p class="portfolio-description">Built a clean and modern site for contemporary jewellery, merging affordability with artisanal craftsmanship.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 15K</span>
+                    </div>
+                    <a href="https://geer.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/indinoorlogo.jpg" alt="Indinoor" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">Indinoor</h3>
+                    <p class="portfolio-description">Crafted an elegant online presence for this traditional Indian jewellery brand, celebrating heritage with modern design aesthetics.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 15K</span>
+                    </div>
+                    <a href="https://indinoor.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/urvashilogo.jpg" alt="Urvashi by Paridhi Gupta" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Urvashi</h3>
+                    <p class="portfolio-description">Designed a premium clothing website for ethnic and fusion wear, showcasing bold aesthetics and curated collections.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 12K</span>
+                    </div>
+                    <a href="https://urvashibyparidhigupta.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/labelnithilogo.jpg" alt="Label Nithi" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Label Nithi</h3>
+                    <p class="portfolio-description">Created a fashion-forward online store reflecting chic style and effortless shopping for modern clothing.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 10K</span>
+                    </div>
+                    <a href="https://labelnithi.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/my99cartlogo.jpg" alt="My99Cart" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">My99Cart</h3>
+                    <p class="portfolio-description">Designed a conversion-focused e-commerce store for trendy and affordable jewellery, balancing style with accessibility.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 10K</span>
+                    </div>
+                    <a href="https://my99cart.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/kuberlogo.jpg" alt="Kuber Akshi" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Kuber Akshi</h3>
+                    <p class="portfolio-description">Created a culturally-rich apparel website that blends traditional Indian motifs with contemporary designs for festive wear.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 8K</span>
+                    </div>
+                    <a href="https://kuberakshi.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="photoshoot">
+                <img src="https://thebrightpreneur.com/images/clients/kajreelogo.jpg" alt="Kajree photoshoot" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Kajree Retails</h3>
+                    <p class="portfolio-description">Handled a professional photoshoot to highlight product details and enhance the brand's online presence</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 5K</span>
+                    </div>
+                    <a href="https://www.kajree.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="photoshoot">
+                <img src="https://thebrightpreneur.com/images/clients/shaabaclothinglogo.jpg" alt="Shaaba Clothing" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Shaaba Clothing</h3>
+                    <p class="portfolio-description">Developed a stylish clothing website focused on premium suits, with a seamless browsing and shopping experience.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 5K</span>
+                    </div>
+                    <a href="https://www.shaabaclothing.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="fashion">
+                <img src="https://thebrightpreneur.com/images/clients/affairslogo.jpg" alt="Shaaba Clothing" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Affairs By Level 5</h3>
+                    <p class="portfolio-description">Crafted a multi-category fashion website selling suits, sarees, and clothing, with a modern, user-friendly design.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 5K</span>
+                    </div>
+                    <a href="https://levellfive.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/revatlogo.jpg" alt="Revat Accessories" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelery brand</span>
+                    <h3 class="portfolio-title">Revat Accessories</h3>
+                    <p class="portfolio-description">Designed a sleek online store for imitation jewellery, ensuring the brand appeals to both daily wear and occasion buyers.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 1K</span>
+                    </div>
+                    <a href="https://revataccessories.com" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/kazarilogo.jpg" alt="Kazari Jewelry" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">Kazari</h3>
+                    <p class="portfolio-description">Delivered a luxury-inspired site for Korean, imitation jewellery & rings—highlighting elegance with a modern twist.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 1K</span>
+                    </div>    
+                    <a href="https://kazari.co.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-card" data-category="photoshoot">
+                <img src="https://thebrightpreneur.com/images/clients/sutaralogo.jpeg" alt="Shaaba Clothing" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Clothing brand</span>
+                    <h3 class="portfolio-title">Sutara</h3>
+                    <p class="portfolio-description">Built a handmade clothing website that reflects authenticity, comfort, and a sustainable fashion identity.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 1K</span>
+                    </div>
+                    <a href="https://www.sutara.co.in" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/bzonlogo.jpg" alt="Bzon" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">Bzon</h3>
+                    <p class="portfolio-description">Developed an accessible e-commerce platform for trend-savvy jewellery buyers seeking budget-friendly elegance.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 1K</span>
+                    </div>
+                    <a href="https://bzon.in/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="portfolio-card" data-category="jewelry">
+                <img src="https://thebrightpreneur.com/images/clients/alokkilogo.jpg" alt="Alokki" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Jewelry brand</span>
+                    <h3 class="portfolio-title">Alokki</h3>
+                    <p class="portfolio-description">Created a visually rich platform for imitation jewellery that evokes luxury through minimalist design.</p>
+                    <div class="portfolio-meta">
+                        <span class="portfolio-date">Followers: 1K</span>
+                    </div>
+                    <a href="https://www.alokki.com/" class="portfolio-link">View Website <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Portfolio Section Styles */
+        .portfolio-filters {
+            background-color: #f8f9fa;
+            padding-bottom: 2rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-subtitle {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .section-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #6c757d;
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .portfolio-section {
+            padding: 3rem 1rem;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .portfolio-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .portfolio-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .portfolio-category {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .portfolio-description {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .portfolio-meta {
+            margin-bottom: 1.5rem;
+        }
+        
+        .portfolio-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .portfolio-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .portfolio-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .filter-container {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Founder's Journey</h2>
+                <p class="lead">The story of how Anas Ansari built The Bright Preneur from the ground up</p>
+            </div>
+            
+            <div class="journey-timeline">
+                <div class="journey-item">
+                    <div class="journey-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="journey-content">
+                        <div class="journey-year">2018</div>
+                        <div class="journey-title">Early Career in Web Development</div>
+                        <div class="journey-description">
+                            <p>Anas began his career by freelancing in website design and development, gaining hands-on experience with WordPress, WooCommerce, and custom web solutions. During this time, he collaborated with small businesses and startups, helping them establish their first online presence.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="journey-content">
+                        <div class="journey-year">2020</div>
+                        <div class="journey-title">Specialization in eCommerce</div>
+                        <div class="journey-description">
+                            <p>With the rapid growth of online shopping, Anas shifted focus entirely to eCommerce development, mastering Shopify, WooCommerce, and custom eCommerce platforms. He worked on diverse projects, ranging from fashion & lifestyle to luxury jewellery brands, ensuring every store was conversion-focused and scalable.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="journey-content">
+                        <div class="journey-year">2022</div>
+                        <div class="journey-title">Founding The Bright Preneur</div>
+                        <div class="journey-description">
+                            <p>Driven by the vision to create an agency that truly supports brands beyond just development, Anas founded The Bright Preneur. The agency quickly gained recognition as India's only company providing 1 year of free technical support, setting a new benchmark in client service and retention.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="journey-content">
+                        <div class="journey-year">2023</div>
+                        <div class="journey-title">Scaling Success with Global Clients</div>
+                        <div class="journey-description">
+                            <p>The Bright Preneur expanded its portfolio, working with national and international clients. Anas and his team delivered custom Shopify websites, migrations, app integrations, and performance-optimized stores, building a strong reputation in the eCommerce ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="journey-item">
+                    <div class="journey-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="journey-content">
+                        <div class="journey-year">2025</div>
+                        <div class="journey-title">Leading Innovation in eCommerce</div>
+                        <div class="journey-description">
+                            <p>Today, under Anas's leadership, The Bright Preneur continues to empower brands with cutting-edge Shopify solutions, custom design & development, and growth-focused strategies. With a strong emphasis on client success, innovation, and retention, the agency stands as a trusted partner for ambitious eCommerce brands.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Client Testimonials</h2>
+                <p class="lead">What Our Clients Say About Us - Real feedback from businesses we've helped transform</p>
+            </div>
+            
+            <div id="testimonialCarousel" class="carousel slide testimonial-carousel" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="5"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="6"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Completely loved your work! Thank you for designing it exactly as I envisioned."</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Label Nithi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Outstanding experience! The website was developed quickly with excellent quality. Your fast service and cooperative nature were truly appreciated. Highly recommended!"</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>MY99CART</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"They did an exceptional job. Highly recommend!"</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Kazari</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Absolutely delighted! I'm sharing your contact with our small business community. Anyone needing a website should work with you. Bless you!"</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Revat Accessories</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Amazing experience with Bright Preneur! My website looks professional, loads fast, and is super easy for customers to use. A must for any clothing brand!"</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Shaaba Clothing</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"Incredible work! The mobile experience is seamless, and I'll definitely recommend Bright Preneur to my brand friends."</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Wisteria Jewels</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"The website looks stunning with a clean, natural vibe. Absolutely love it!"</p>
+                            <div class="testimonial-author">
+                                <div class="testimonial-info">
+                                    <h4>Indian Lehenga Choli</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Get In Touch</h2>
+                <p class="lead">Have a project in mind? Let's discuss how I can help your business grow online.</p>
+            </div>
+            
+            <div class="row d-flex align-items-center justify-content-center">
+                <div class="col-12">
+                    <form class="contact-form" id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        
+                        <input type="text" class="form-control" placeholder="Subject" required>
+                        
+                        <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        
+                        <select class="form-select">
+                            <option selected>Select Service</option>
+                            <option value="1">eCommerce Development</option>
+                            <option value="2">SEO Optimization</option>
+                            <option value="3">Shopify Solutions</option>
+                            <option value="4">UI/UX Design</option>
+                            <option value="5">Digital Marketing</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-primary-custom w-100">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="footer-widget">
+                        <h3>The Bright Preneur</h3>
+                        <p>eCommerce Development Agency | 1 Year Free Technical Support | Client-Focused Solutions</p>
+                        <div class="social-links">
+                            <a href="https://www.thebrightpreneur.com"><i class="fa-solid fa-globe"></i></a>
+                            <a href="https://www.instagram.com/thebrightpreneur"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.instagram.com/anasuiux.codes"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/share/1G11xNmoHJ"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.linkedin.com/in/anas-ansari-28a2b9386"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/Gitdoodleanas"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Me</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#portfolio">Portfolio</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="footer-widget">
+                        <h3>Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="#services">eCommerce Development</a></li>
+                            <li><a href="#services">Wordpress Development</a></li>
+                            <li><a href="#services">Custom Code Development</a></li>
+                            <li><a href="#services">Shopify Solutions</a></li>
+                            <li><a href="#services">SEO Optimization</a></li>
+                            <li><a href="#services">Social & Web Graphics</a></li>
+                            <li><a href="#services">Digital Marketing</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="footer-widget">
+                        <h3>Contact Info</h3>
+                        <div class="footer-contact">
+                            <p><i class="fas fa-phone"></i> +91-8923105865</p>
+                            <p><i class="fas fa-phone"></i> +91-9536868006</p>
+                            <p><i class="fas fa-envelope"></i> info@thebrightpreneur.com</p>
+                            <p><i class="fas fa-envelope"></i> thebrightpreneur@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 The Bright Preneur. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 500);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+            } else {
+                navbar.style.padding = '15px 0';
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Active navigation link
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('.portfolio-filter button');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    const categories = item.getAttribute('data-category').split(' ');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = contactForm.querySelector('input[type="text"]').value;
+            const email = contactForm.querySelector('input[type="email"]').value;
+            const subject = contactForm.querySelector('input[placeholder="Subject"]').value;
+            const message = contactForm.querySelector('textarea').value;
+            const service = contactForm.querySelector('select').value;
+            
+            // Here you would normally send the form data to a server
+            // For demo purposes, we'll just show a success message
+            const formElements = contactForm.querySelectorAll('input, textarea, select, button');
+            formElements.forEach(el => el.disabled = true);
+            
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert alert-success mt-3';
+            successMessage.textContent = 'Thank you for your message! I will get back to you soon.';
+            contactForm.appendChild(successMessage);
+            
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                contactForm.reset();
+                formElements.forEach(el => el.disabled = false);
+                successMessage.remove();
+            }, 3000);
+        });
+        
+        // Scroll to top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const darkModeIcon = darkModeToggle.querySelector('i');
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeIcon.classList.remove('fa-moon');
+            darkModeIcon.classList.add('fa-sun');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+            }
+        });
+        
+        // Typing effect
+        // Typing Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const typingElement = document.querySelector('.hero-typing-text');
+            const strings = typingElement.dataset.strings.split(',');
+            let currentStringIndex = 0;
+            let currentCharIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentString = strings[currentStringIndex];
+                typingElement.textContent = currentString.slice(0, currentCharIndex);
+
+                if (!isDeleting && currentCharIndex < currentString.length) {
+                    currentCharIndex++;
+                    setTimeout(type, 100);
+                } else if (isDeleting && currentCharIndex > 0) {
+                    currentCharIndex--;
+                    setTimeout(type, 50);
+                } else {
+                    isDeleting = !isDeleting;
+                    if (!isDeleting) {
+                        currentStringIndex = (currentStringIndex + 1) % strings.length;
+                    }
+                    setTimeout(type, isDeleting ? 50 : 1200);
+                }
+            }
+
+            type();
+        });
+    </script>
+    <script>
+        // Portfolio filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    portfolioCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
